@@ -1,4 +1,6 @@
 [
+    {"full_name":"(*database/sql.DB).ExecContext","query_pos":1},
+    {"full_name":"(sqlz.Execer).Exec","query_pos":0},
     {
         "full_name": "sqlz.Exec",
         "query_pos": 1

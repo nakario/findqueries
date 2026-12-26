@@ -67,7 +67,7 @@ func run(pass *analysis.Pass) (interface{}, error) {
 	inspctr := pass.ResultOf[inspect.Analyzer].(*inspector.Inspector)
 	er := NewExprResolver(inspctr)
 
-	result, err := analyzePackage(ssa.Pkg, er, queriers, builders)
+	result, err := analyzePackage(ssa, er, queriers, builders)
 	if err != nil {
 		return nil, withMessage(err)
 	}
