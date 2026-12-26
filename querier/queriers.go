@@ -11,6 +11,7 @@ var (
 	tx   *sql.Tx
 
 	dbx           *sqlx.DB
+	connx         *sqlx.Conn
 	txx           *sqlx.Tx
 	execer        sqlx.Execer
 	execerContext sqlx.ExecerContext
@@ -28,6 +29,7 @@ var queriers = []interface{}{
 	conn.QueryContext,
 	conn.QueryRowContext,
 	db.Exec,
+	db.ExecContext,
 	db.Prepare,
 	db.PrepareContext,
 	db.Query,
@@ -54,8 +56,8 @@ var queriers = []interface{}{
 	sqlx.NamedExecContext,
 	sqlx.NamedQuery,
 	sqlx.NamedQueryContext,
-	// sqlx.Preparex,
-	// sqlx.PreparexContext,
+	sqlx.Preparex,
+	sqlx.PreparexContext,
 	// sqlx.Rebind,
 	sqlx.Select,
 	sqlx.SelectContext,
@@ -68,6 +70,10 @@ var queriers = []interface{}{
 	dbx.NamedExecContext,
 	dbx.NamedQuery,
 	dbx.NamedQueryContext,
+	dbx.PrepareNamed,
+	dbx.PrepareNamedContext,
+	dbx.Preparex,
+	dbx.PreparexContext,
 	dbx.QueryRowx,
 	dbx.QueryRowxContext,
 	dbx.Queryx,
@@ -75,6 +81,11 @@ var queriers = []interface{}{
 	// dbx.Rebind,
 	dbx.Select,
 	dbx.SelectContext,
+	connx.GetContext,
+	connx.PreparexContext,
+	connx.QueryRowxContext,
+	connx.QueryxContext,
+	connx.SelectContext,
 	// txx.BindNamed,
 	txx.Get,
 	txx.GetContext,

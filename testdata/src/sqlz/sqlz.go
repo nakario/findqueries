@@ -41,3 +41,7 @@ func (tx *Tx) Exec(query string) error {
 func (tx *Tx) ExecContext(ctx context.Context, query string) error {
 	return nil
 }
+
+func (*DB) Build(label, query string) (string, string) {
+	return label, query
+}
